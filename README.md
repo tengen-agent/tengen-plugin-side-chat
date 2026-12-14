@@ -35,8 +35,8 @@ Tengen Desktop 0.6.46 or later. Replies use the host's chat Markdown renderer (`
 ## Development
 
 ```bash
-npm install
-npm run check
-npm test
-npm run build
+pnpm install --frozen-lockfile
+pnpm run check
+pnpm run test
+pnpm run build
 ```

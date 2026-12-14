@@ -9,12 +9,12 @@ Tengen 桌面插件工程（插件 id：`side-chat`）。
 ## 第一步：装依赖，找到手册
 
 ```bash
-npm install
-npx tengen-plugin-cli docs --check-latest
+pnpm install --frozen-lockfile
+pnpm exec tengen-plugin-cli docs --check-latest
 ```
 
-`npm install` 必须先跑：`tengen-plugin-cli` 是 `@tengen-agent/plugin-cli` 的命令名，装完才在
-`node_modules/.bin` 里。还没装就想跑，用全名 `npx @tengen-agent/plugin-cli docs`。
+`pnpm install --frozen-lockfile` 必须先跑：`tengen-plugin-cli` 是 `@tengen-agent/plugin-cli` 的命令名，装完才在
+`node_modules/.bin` 里。还没装就想跑，用全名 `pnpm dlx @tengen-agent/plugin-cli docs`。
 
 它打印手册目录的**绝对路径**、手册对应的 SDK 版本，以及本工程与所属 hub 的位置。
 **不要硬编码这个路径**：工作区可能把依赖提升到仓库根，一仓多插件时各插件还可能钉不同版本。
@@ -36,14 +36,14 @@ npx tengen-plugin-cli docs --check-latest
 ## 常用命令
 
 ```bash
-npm run dev            # 开发服务器
-npm run build          # 产出 dist/
-npm run install:tengen  # 打包并装进正在运行的 Tengen（需要 Tengen 已启动）
+pnpm run dev            # 开发服务器
+pnpm run build          # 产出 dist/
+pnpm run install:tengen  # 打包并装进正在运行的 Tengen（需要 Tengen 已启动）
 
-npx tengen-plugin-cli watch       # 热更新：宿主改从本工程目录加载，改完即生效
-npx tengen-plugin-cli reload side-chat   # 装完提示有 pending 版本时用它
-npx tengen-plugin-cli uninstall   # 卸载（省略 id 即本工程对应的插件）
-npx tengen-plugin-cli sync        # 在 hub 仓库根上跑：把索引与各能力目录对账
+pnpm exec tengen-plugin-cli watch       # 热更新：宿主改从本工程目录加载，改完即生效
+pnpm exec tengen-plugin-cli reload side-chat   # 装完提示有 pending 版本时用它
+pnpm exec tengen-plugin-cli uninstall   # 卸载（省略 id 即本工程对应的插件）
+pnpm exec tengen-plugin-cli sync        # 在 hub 仓库根上跑：把索引与各能力目录对账
 ```
 
 细节都在 `getting-started.md`。`docs` 打印了 `Marketplace index:` 就说明这个目录之上有能力
